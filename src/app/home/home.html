@@ -1,0 +1,44 @@
+<h3>Tela inicial do componente</h3>
+
+@if (logado) {
+  <p [ngClass]="{ ativo: logado, inativo: !logado }">Logado!</p>
+} @else {
+  <p [ngClass]="{ ativo: logado, inativo: !logado }">Deslogado!</p>
+}
+
+<hr />
+
+<p>O usuário está logado: {{ logado }}</p>
+
+<hr />
+
+<ul>
+  @for (item of lista; track $index) {
+    <li [ngStyle]="{ color: 'blue', 'font-size.px': tamanho }">{{ $index + 1 }} - {{ item }}</li>
+  }
+</ul>
+
+<hr />
+
+@switch (status) {
+  @case ('ativo') {
+    <p>Ativo</p>
+  }
+  @case ('inativo') {
+    <p>Inativo</p>
+  }
+  @default {
+    <p>Indefinido</p>
+  }
+}
+
+<hr />
+
+<button (click)="logar()">Logar</button>
+<button (click)="deslogar()">Deslogar</button>
+
+<hr />
+
+<input type="text" [(ngModel)]="nome" placeholder="Digite seu nome" />
+
+<p>Olá, {{ nome }}</p>

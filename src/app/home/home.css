@@ -1,0 +1,11 @@
+.ativo {
+  color: green;
+}
+
+.inativo {
+  color: red;
+}
+
+.desconhecido {
+  color: chocolate;
+}
