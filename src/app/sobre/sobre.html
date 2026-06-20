@@ -1,2 +1,35 @@
-<p>Sobre o angular</p>
-<h1>Tudo isso fica legal pois as coisas se conectam!</h1>
+<p>Contador: {{ contador }}</p>
+<button (click)="incrementar()">Aumentar</button>
+<button (click)="decrementar()">Diminuir</button>
+
+<hr />
+
+<button (click)="mostrar = !mostrar">Toggle</button>
+@if (mostrar) {
+  <p>Texto visível!</p>
+} @else {
+  <p>Agora está escondido…</p>
+}
+
+<hr />
+
+<ul>
+  @for (item of frutas; track $index) {
+    <li (click)="selecionada = item">{{ item }}</li>
+  }
+</ul>
+
+@if (selecionada) {
+  <p>Você escolheu: {{ selecionada }}</p>
+}
+
+<hr />
+
+<p [style]="{ color: cor }">texto colorido</p>
+<p [style.color]="cor">texto colorido 2</p>
+<input [(ngModel)]="cor" placeholder="Digite uma cor em inglês (ex: 'red')" />
+
+<hr />
+
+<p [class]="{ ativo: ativo, inativo: !ativo }">Estado: {{ ativo ? 'Ativo' : 'Inativo' }}</p>
+<button (click)="ativo = !ativo">Trocar</button>

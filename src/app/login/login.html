@@ -1,1 +1,22 @@
-<p>login works!</p>
+<hr />
+<input type="text" (keyup.enter)="adicionarItem($event)" placeholder="Digite um item" />
+
+<ul>
+  @for (item of lista; track $index) {
+    <li>{{ item }}</li>
+  }
+</ul>
+
+<hr />
+
+<input type="text" [(ngModel)]="email" placeholder="Digite seu email" />
+
+<button (click)="enviar()">Enviar</button>
+
+@if (!email.includes('@')) {
+  <p>O email é inválido!</p>
+}
+
+<hr />
+
+<button (click)="like = !like">{{ like ? '❤️ Curtido' : '🩶 Curtir' }}</button>
