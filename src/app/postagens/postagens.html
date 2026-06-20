@@ -1,0 +1,10 @@
+<div>
+  @for (p of posts; track $index) {
+    <h4>{{ p.titulo }}</h4>
+    <small><strong>Autor: </strong>{{ p.autor }}</small> <br />
+    <small><strong>Data: </strong>{{ p.data }}</small> <br />
+    <p>{{ p.conteudo }}</p>
+  } @empty {
+    <p>Não há postagens para exibir.</p>
+  }
+</div>
